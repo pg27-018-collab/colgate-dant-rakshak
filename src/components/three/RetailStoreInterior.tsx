@@ -1,0 +1,329 @@
+"use client";
+
+import React, { useMemo, useRef } from "react";
+import { useFrame } from "@react-three/fiber";
+import { Text, useGLTF } from "@react-three/drei";
+import * as THREE from "three";
+import { createCanisterLabelTexture } from "./CanisterTexture";
+import { useStore } from "@/context/StoreContext";
+
+function ShelfCanister({
+  position,
+  scale = 0.38,
+  label,
+  canisterScene,
+}: {
+  position: [number, number, number];
+  scale?: number;
+  label: string;
+  canisterScene: THREE.Group;
+}) {
+  const { setHoveredProductLabel } = useStore();
+  const ref = useRef<THREE.Group>(null);
+  const [hovered, setHovered] = React.useState(false);
+
+  const instance = useMemo(() => canisterScene.clone(true), [canisterScene]);
+
+  useFrame((_, delta) => {
+    if (!ref.current) return;
+    const targetY = hovered ? position[1] + 0.08 : position[1];
+    ref.current.position.y = THREE.MathUtils.lerp(
+      ref.current.position.y,
+      targetY,
+      Math.min(1, delta * 8)
+    );
+    if (hovered) {
+      ref.current.rotation.y += delta * 1.4;
+    }
+  });
+
+  return (
+    <group
+      ref={ref}
+      position={position}
+      scale={scale}
+      onPointerOver={(e) => {
+        e.stopPropagation();
+        setHovered(true);
+        setHoveredProductLabel(label);
+      }}
+      onPointerOut={() => {
+        setHovered(false);
+        setHoveredProductLabel(null);
+      }}
+    >
+      <primitive object={instance} />
+    </group>
+  );
+}
+
+export function RetailStoreInterior() {
+  const { setHoveredProductLabel } = useStore();
+  const gltf = useGLTF("/models/colgate-canister.glb");
+  const labelTexture = useMemo(() => createCanisterLabelTexture(), []);
+
+  const baseCanister = useMemo(() => {
+    const cloned = gltf.scene.clone(true);
+    cloned.traverse((child) => {
+      if ((child as THREE.Mesh).isMesh) {
+        const mesh = child as THREE.Mesh;
+        if (mesh.name === "CanisterBody") {
+          mesh.material = new THREE.MeshStandardMaterial({
+            map: labelTexture,
+            roughness: 0.28,
+          });
+        } else if (mesh.name === "BottomRim") {
+          mesh.material = new THREE.MeshStandardMaterial({
+            color: "#d4d8dd",
+            metalness: 0.85,
+            roughness: 0.2,
+          });
+        } else {
+          mesh.material = new THREE.MeshStandardMaterial({
+            color: "#d9141b",
+            roughness: 0.24,
+          });
+        }
+      }
+    });
+    return cloned;
+  }, [gltf.scene, labelTexture]);
+
+  return (
+    <group>
+      {/* Store Back Wall (z = -9.5) */}
+      <mesh position={[0, 2.6, -9.5]} receiveShadow>
+        <boxGeometry args={[14.4, 5.2, 0.25]} />
+        <meshStandardMaterial color="#ffffff" roughness={0.25} />
+      </mesh>
+
+      {/* Back Wall Colgate Red Feature Arch */}
+      <mesh position={[0, 2.8, -9.35]}>
+        <boxGeometry args={[5.8, 4.2, 0.08]} />
+        <meshStandardMaterial color="#d9141b" roughness={0.22} />
+      </mesh>
+      <Text
+        position={[0, 4.15, -9.28]}
+        fontSize={0.5}
+        color="#ffffff"
+        anchorX="center"
+        anchorY="middle"
+        fontWeight={800}
+      >
+        Colgate DANT RAKSHAK
+      </Text>
+      <Text
+        position={[0, 3.55, -9.28]}
+        fontSize={0.18}
+        color="#e0f2fe"
+        anchorX="center"
+        anchorY="middle"
+        letterSpacing={0.12}
+      >
+        CALCIUM + MINERALS • STRONGER HEALTHIER TEETH
+      </Text>
+
+      {/* Left & Right Store Walls */}
+      <mesh position={[-7.1, 2.6, -3.5]} receiveShadow>
+        <boxGeometry args={[0.25, 5.2, 12.2]} />
+        <meshStandardMaterial color="#f8fafc" roughness={0.28} />
+      </mesh>
+      <mesh position={[7.1, 2.6, -3.5]} receiveShadow>
+        <boxGeometry args={[0.25, 5.2, 12.2]} />
+        <meshStandardMaterial color="#f8fafc" roughness={0.28} />
+      </mesh>
+
+      {/* Store Ceiling with Recessed Linear Light Panels */}
+      <mesh position={[0, 5.2, -3.5]}>
+        <boxGeometry args={[14.4, 0.25, 12.2]} />
+        <meshStandardMaterial color="#f1f5f9" roughness={0.4} />
+      </mesh>
+      {[-6.5, -3.5, -0.5].map((lz, i) => (
+        <mesh key={i} position={[0, 5.05, lz]}>
+          <boxGeometry args={[8.5, 0.04, 0.35]} />
+          <meshStandardMaterial
+            color="#ffffff"
+            emissive="#f0f9ff"
+            emissiveIntensity={1.6}
+          />
+        </mesh>
+      ))}
+
+      {/* Promotional LED Display Screens (Left & Right Walls) */}
+      {[
+        { pos: [-6.92, 2.75, -6.5] as [number, number, number], rotY: Math.PI / 2, title: "UP TO 2× STRONGER TEETH", sub: "Calcium + Minerals Formula" },
+        { pos: [6.92, 2.75, -6.5] as [number, number, number], rotY: -Math.PI / 2, title: "100% VEGETARIAN", sub: "50g • 100g • 200g Packs" },
+      ].map((screen, idx) => (
+        <group key={idx} position={screen.pos} rotation={[0, screen.rotY, 0]}>
+          <mesh>
+            <boxGeometry args={[3.2, 1.8, 0.08]} />
+            <meshStandardMaterial color="#0f172a" roughness={0.2} metalness={0.8} />
+          </mesh>
+          <mesh position={[0, 0, 0.05]}>
+            <planeGeometry args={[3.0, 1.6]} />
+            <meshStandardMaterial
+              color="#0284c7"
+              emissive="#0369a1"
+              emissiveIntensity={0.65}
+              roughness={0.15}
+            />
+          </mesh>
+          <Text
+            position={[0, 0.2, 0.07]}
+            fontSize={0.2}
+            color="#ffffff"
+            anchorX="center"
+            anchorY="middle"
+            fontWeight={800}
+          >
+            {screen.title}
+          </Text>
+          <Text
+            position={[0, -0.22, 0.07]}
+            fontSize={0.13}
+            color="#bae6fd"
+            anchorX="center"
+            anchorY="middle"
+          >
+            {screen.sub}
+          </Text>
+        </group>
+      ))}
+
+      {/* Left Illuminated Product Shelves */}
+      <group position={[-6.4, 0, -2.5]}>
+        {/* Shelf backing */}
+        <mesh position={[-0.35, 2.1, 0]} receiveShadow>
+          <boxGeometry args={[0.12, 4.0, 4.8]} />
+          <meshStandardMaterial color="#d9141b" roughness={0.28} />
+        </mesh>
+        {[0.85, 1.65, 2.45].map((sy, rowIdx) => (
+          <group key={rowIdx}>
+            <mesh position={[0, sy, 0]} castShadow receiveShadow>
+              <boxGeometry args={[0.75, 0.07, 4.6]} />
+              <meshStandardMaterial color="#ffffff" roughness={0.18} />
+            </mesh>
+            {/* Under-shelf LED strip */}
+            <mesh position={[0.25, sy - 0.04, 0]}>
+              <boxGeometry args={[0.04, 0.02, 4.4]} />
+              <meshStandardMaterial
+                color="#e0f2fe"
+                emissive="#7dd3fc"
+                emissiveIntensity={1.4}
+              />
+            </mesh>
+            {[-1.5, -0.5, 0.5, 1.5].map((sz, colIdx) => (
+              <ShelfCanister
+                key={colIdx}
+                position={[0.05, sy + 0.04, sz]}
+                scale={rowIdx === 0 ? 0.44 : rowIdx === 1 ? 0.36 : 0.3}
+                label={
+                  rowIdx === 0
+                    ? "Super Rakshak 200g • ₹140"
+                    : rowIdx === 1
+                    ? "Super Rakshak 100g • ₹72"
+                    : "Super Rakshak 50g • ₹45"
+                }
+                canisterScene={baseCanister}
+              />
+            ))}
+          </group>
+        ))}
+      </group>
+
+      {/* Right Illuminated Product Shelves */}
+      <group position={[6.4, 0, -2.5]}>
+        <mesh position={[0.35, 2.1, 0]} receiveShadow>
+          <boxGeometry args={[0.12, 4.0, 4.8]} />
+          <meshStandardMaterial color="#d9141b" roughness={0.28} />
+        </mesh>
+        {[0.85, 1.65, 2.45].map((sy, rowIdx) => (
+          <group key={rowIdx}>
+            <mesh position={[0, sy, 0]} castShadow receiveShadow>
+              <boxGeometry args={[0.75, 0.07, 4.6]} />
+              <meshStandardMaterial color="#ffffff" roughness={0.18} />
+            </mesh>
+            <mesh position={[-0.25, sy - 0.04, 0]}>
+              <boxGeometry args={[0.04, 0.02, 4.4]} />
+              <meshStandardMaterial
+                color="#e0f2fe"
+                emissive="#7dd3fc"
+                emissiveIntensity={1.4}
+              />
+            </mesh>
+            {[-1.5, -0.5, 0.5, 1.5].map((sz, colIdx) => (
+              <ShelfCanister
+                key={colIdx}
+                position={[-0.05, sy + 0.04, sz]}
+                scale={rowIdx === 0 ? 0.44 : rowIdx === 1 ? 0.36 : 0.3}
+                label={
+                  rowIdx === 0
+                    ? "Super Rakshak 200g • ₹140"
+                    : rowIdx === 1
+                    ? "Super Rakshak 100g • ₹72"
+                    : "Super Rakshak 50g • ₹45"
+                }
+                canisterScene={baseCanister}
+              />
+            ))}
+          </group>
+        ))}
+      </group>
+
+      {/* Modern Checkout Counter (Right-Center at x=3.1, z=-1.7) */}
+      <group
+        position={[3.1, 0, -1.7]}
+        onPointerOver={(e) => {
+          e.stopPropagation();
+          setHoveredProductLabel("Checkout Counter • Talk to our Smile Specialist");
+        }}
+        onPointerOut={() => setHoveredProductLabel(null)}
+      >
+        {/* Counter body */}
+        <mesh position={[0, 0.52, 0]} castShadow receiveShadow>
+          <boxGeometry args={[2.9, 1.04, 0.85]} />
+          <meshStandardMaterial color="#ffffff" roughness={0.18} />
+        </mesh>
+        {/* Colgate Red Front Fascia Panel */}
+        <mesh position={[0, 0.48, 0.44]}>
+          <boxGeometry args={[2.6, 0.72, 0.04]} />
+          <meshStandardMaterial color="#d9141b" roughness={0.25} />
+        </mesh>
+        <Text
+          position={[0, 0.5, 0.47]}
+          fontSize={0.18}
+          color="#ffffff"
+          anchorX="center"
+          anchorY="middle"
+          fontWeight={800}
+        >
+          Colgate CHECKOUT
+        </Text>
+        {/* Marble Countertop */}
+        <mesh position={[0, 1.07, 0]} castShadow receiveShadow>
+          <boxGeometry args={[3.05, 0.07, 0.96]} />
+          <meshPhysicalMaterial color="#f8fafc" roughness={0.1} clearcoat={0.7} />
+        </mesh>
+        {/* Sleek POS Terminal */}
+        <group position={[-0.75, 1.11, 0.05]} rotation={[0, -0.25, 0]}>
+          <mesh position={[0, 0.1, 0]}>
+            <boxGeometry args={[0.08, 0.2, 0.08]} />
+            <meshStandardMaterial color="#1e293b" metalness={0.6} roughness={0.3} />
+          </mesh>
+          <mesh position={[0, 0.26, 0.04]} rotation={[-0.35, 0, 0]}>
+            <boxGeometry args={[0.36, 0.24, 0.03]} />
+            <meshStandardMaterial color="#0f172a" roughness={0.2} />
+          </mesh>
+          <mesh position={[0, 0.26, 0.058]} rotation={[-0.35, 0, 0]}>
+            <planeGeometry args={[0.32, 0.2]} />
+            <meshStandardMaterial
+              color="#38bdf8"
+              emissive="#0284c7"
+              emissiveIntensity={0.6}
+            />
+          </mesh>
+        </group>
+      </group>
+    </group>
+  );
+}
