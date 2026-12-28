@@ -159,13 +159,13 @@ export function Customer({
 
       {/* Customer Conversational Speech Bubble */}
       {isConversing && (
-        <Html position={[0.2, 2.02, 0]} center distanceFactor={8}>
-          <div className="pointer-events-none select-none w-52 rounded-2xl border border-slate-200/80 bg-white/92 px-3.5 py-2.5 text-center shadow-xl backdrop-blur-md">
-            <p className="text-[10px] font-bold uppercase tracking-widest text-sky-700">
+        <Html position={[0.45, 1.9, 0.1]} center distanceFactor={6}>
+          <div className="pointer-events-none select-none w-44 rounded-2xl border border-slate-200/80 bg-white/95 px-3 py-2 text-center shadow-lg backdrop-blur-md">
+            <p className="text-[9px] font-bold uppercase tracking-widest text-sky-700">
               Mall Visitor
             </p>
-            <p className="mt-0.5 text-xs font-semibold leading-snug text-slate-900">
-              &ldquo;Which pack is best for strong daily enamel?&rdquo;
+            <p className="mt-0.5 text-[11px] font-semibold leading-snug text-slate-900">
+              &ldquo;Which pack is best for strong enamel?&rdquo;
             </p>
           </div>
         </Html>

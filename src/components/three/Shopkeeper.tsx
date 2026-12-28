@@ -245,13 +245,13 @@ export function Shopkeeper({
 
       {/* Floating Glassmorphic Greeting Bubble */}
       {showGreeting && (
-        <Html position={[-0.25, 2.08, 0.1]} center distanceFactor={8}>
-          <div className="pointer-events-none select-none w-56 rounded-2xl border border-amber-200/70 bg-white/90 px-4 py-3 text-center shadow-2xl backdrop-blur-md">
-            <p className="text-[10px] font-bold uppercase tracking-widest text-[#d9141b]">
-              Smile Specialist • Aarav
+        <Html position={[-0.55, 2.32, 0.1]} center distanceFactor={6}>
+          <div className="pointer-events-none select-none w-44 rounded-2xl border border-amber-200/80 bg-white/95 px-3 py-2 text-center shadow-lg backdrop-blur-md">
+            <p className="text-[9px] font-bold uppercase tracking-widest text-[#d9141b]">
+              Aarav • Specialist
             </p>
-            <p className="mt-1 text-xs font-semibold leading-snug text-slate-900">
-              &ldquo;Welcome! Looking after your smile today?&rdquo;
+            <p className="mt-0.5 text-[11px] font-semibold leading-snug text-slate-900">
+              &ldquo;Welcome! Looking after your smile?&rdquo;
             </p>
           </div>
         </Html>

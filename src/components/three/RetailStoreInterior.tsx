@@ -91,43 +91,45 @@ export function RetailStoreInterior() {
 
   return (
     <group>
-      {/* Store Back Wall (z = -9.5) — Warm Luxury Beige */}
-      <mesh position={[0, 2.6, -9.5]} receiveShadow>
-        <boxGeometry args={[28, 8.0, 0.25]} />
+      {/* Full-Width Seamless Two-Tone Store Back Wall (z = -9.5) */}
+      {/* Lower Half — Warm Luxury Beige */}
+      <mesh position={[0, 1.45, -9.5]} receiveShadow>
+        <boxGeometry args={[14.4, 2.9, 0.25]} />
         <meshStandardMaterial color="#efe7dc" roughness={0.32} />
       </mesh>
-
-      {/* Back Wall Colgate Red Feature Banner */}
-      <mesh position={[0, 2.9, -9.35]}>
-        <boxGeometry args={[6.4, 4.2, 0.08]} />
-        <meshStandardMaterial color="#ffffff" roughness={0.22} />
+      {/* Upper Half — Full-Width Colgate Red */}
+      <mesh position={[0, 4.0, -9.5]} receiveShadow>
+        <boxGeometry args={[14.4, 2.3, 0.25]} />
+        <meshStandardMaterial color="#d9141b" roughness={0.22} />
       </mesh>
-      <mesh position={[0, 4.05, -9.3]}>
-        <boxGeometry args={[6.4, 1.55, 0.06]} />
-        <meshStandardMaterial color="#d9141b" roughness={0.2} />
+      {/* Full-Width Champagne Gold Architectural Divider */}
+      <mesh position={[0, 2.9, -9.36]}>
+        <boxGeometry args={[14.4, 0.06, 0.06]} />
+        <meshStandardMaterial color="#d4af37" metalness={0.92} roughness={0.18} />
       </mesh>
-      {/* Champagne Gold Arch Trim */}
-      <mesh position={[0, 5.02, -9.3]}>
-        <boxGeometry args={[6.44, 0.06, 0.1]} />
-        <meshStandardMaterial color="#d4af37" metalness={0.9} roughness={0.2} />
+      {/* Top Ceiling Crown Gold Trim */}
+      <mesh position={[0, 5.08, -9.36]}>
+        <boxGeometry args={[14.4, 0.06, 0.08]} />
+        <meshStandardMaterial color="#d4af37" metalness={0.92} roughness={0.18} />
       </mesh>
       <Text
-        position={[0, 4.22, -9.24]}
-        fontSize={0.5}
+        position={[0, 4.18, -9.32]}
+        fontSize={0.56}
         color="#ffffff"
         anchorX="center"
         anchorY="middle"
         fontWeight={800}
+        letterSpacing={0.03}
       >
         Colgate DANT RAKSHAK
       </Text>
       <Text
-        position={[0, 3.65, -9.24]}
-        fontSize={0.18}
+        position={[0, 3.56, -9.32]}
+        fontSize={0.2}
         color="#fef08a"
         anchorX="center"
         anchorY="middle"
-        letterSpacing={0.14}
+        letterSpacing={0.16}
       >
         CALCIUM + MINERALS • STRONGER HEALTHIER TEETH
       </Text>

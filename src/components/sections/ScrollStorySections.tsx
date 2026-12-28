@@ -21,6 +21,7 @@ export function ScrollStorySections() {
     scrollToTarget,
     registerLenisScrollTo,
     reducedMotion,
+    toggleMute,
   } = useStore();
 
   const trackRef = useRef<HTMLDivElement>(null);
@@ -83,7 +84,11 @@ export function ScrollStorySections() {
   const handleEnterStore = () => {
     setDoorsOpen(true);
     setHasEnteredStore(true);
-    storeAudio.playWelcomeChime();
+    if (storeAudio.isMuted()) {
+      toggleMute();
+    } else {
+      storeAudio.playWelcomeChime();
+    }
     setTimeout(() => {
       scrollToTarget("#counter");
     }, 280);
