@@ -367,6 +367,88 @@ export function RetailStoreInterior() {
           </mesh>
         </group>
       </group>
+
+      {/* Luxury Corner Indoor Plants */}
+      <IndoorPlant position={[-5.9, 0, -8.3]} scale={1.1} />
+      <IndoorPlant position={[5.9, 0, -8.3]} scale={1.1} rotationY={0.9} />
+      <IndoorPlant position={[-5.8, 0, 1.35]} scale={0.95} rotationY={0.4} />
+      <IndoorPlant position={[5.8, 0, 1.35]} scale={0.95} rotationY={1.4} />
+    </group>
+  );
+}
+
+function IndoorPlant({
+  position,
+  scale = 1,
+  rotationY = 0,
+}: {
+  position: [number, number, number];
+  scale?: number;
+  rotationY?: number;
+}) {
+  const leafAngles = [0, 0.9, 1.85, 2.75, 3.65, 4.6, 5.45];
+
+  return (
+    <group position={position} scale={scale} rotation={[0, rotationY, 0]}>
+      {/* Matte Ceramic Planter Pot */}
+      <mesh position={[0, 0.34, 0]} castShadow receiveShadow>
+        <cylinderGeometry args={[0.34, 0.25, 0.68, 32]} />
+        <meshStandardMaterial color="#faf8f4" roughness={0.25} />
+      </mesh>
+      {/* Champagne Gold Rim */}
+      <mesh position={[0, 0.67, 0]}>
+        <cylinderGeometry args={[0.35, 0.35, 0.035, 32]} />
+        <meshStandardMaterial color="#d4af37" metalness={0.9} roughness={0.2} />
+      </mesh>
+      {/* Dark Potting Soil */}
+      <mesh position={[0, 0.65, 0]}>
+        <cylinderGeometry args={[0.31, 0.31, 0.02, 24]} />
+        <meshStandardMaterial color="#292018" roughness={0.95} />
+      </mesh>
+
+      {/* Main Botanical Stems */}
+      <mesh position={[0, 1.05, 0]} castShadow>
+        <cylinderGeometry args={[0.024, 0.036, 0.92, 12]} />
+        <meshStandardMaterial color="#3f6212" roughness={0.75} />
+      </mesh>
+      <mesh position={[0.06, 0.95, 0.04]} rotation={[0.15, 0, -0.18]} castShadow>
+        <cylinderGeometry args={[0.018, 0.028, 0.72, 10]} />
+        <meshStandardMaterial color="#3f6212" roughness={0.75} />
+      </mesh>
+      <mesh position={[-0.05, 0.92, -0.04]} rotation={[-0.14, 0, 0.16]} castShadow>
+        <cylinderGeometry args={[0.018, 0.026, 0.68, 10]} />
+        <meshStandardMaterial color="#3f6212" roughness={0.75} />
+      </mesh>
+
+      {/* Layered Tropical Indoor Leaves */}
+      {leafAngles.map((angle, i) => {
+        const height = 1.02 + (i % 3) * 0.22;
+        const tilt = 0.55 + (i % 2) * 0.22;
+        const leafScale = 0.85 + (i % 3) * 0.14;
+        const leafColor = i % 2 === 0 ? "#15803d" : "#166534";
+
+        return (
+          <group
+            key={i}
+            position={[0, height, 0]}
+            rotation={[0, angle, 0]}
+          >
+            <mesh
+              position={[0.22, 0.08, 0]}
+              rotation={[0, 0, -tilt]}
+              scale={[1.45 * leafScale, 0.12, 0.75 * leafScale]}
+              castShadow
+            >
+              <sphereGeometry args={[0.22, 16, 12]} />
+              <meshStandardMaterial
+                color={leafColor}
+                roughness={0.38}
+                metalness={0.04}
+              />
+            </mesh>
+          </group>
+        );
+      })}
     </group>
   );
 }
