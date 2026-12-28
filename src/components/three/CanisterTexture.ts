@@ -6,7 +6,7 @@ import * as THREE from "three";
  * Generates a high-resolution cylindrical wrap texture for the Colgate Super Rakshak / Dant Rakshak canister.
  * Composites the authentic product front artwork when available and renders crisp vector branding around the cylinder.
  */
-export function createCanisterLabelTexture(): THREE.CanvasTexture {
+export function createCanisterLabelTexture(weightLabel = "100g"): THREE.CanvasTexture {
   const width = 2048;
   const height = 1024;
   const canvas = document.createElement("canvas");
@@ -140,7 +140,7 @@ export function createCanisterLabelTexture(): THREE.CanvasTexture {
 
     ctx.fillStyle = "#d9141b";
     ctx.font = "800 36px Arial, sans-serif";
-    ctx.fillText("100g", cx, 935);
+    ctx.fillText(weightLabel, cx, 935);
 
     // 5. Back Panel (Nutrition / Directions / Barcode at x = width * 0.08 & 0.92)
     ctx.fillStyle = "#1f2937";

@@ -1,39 +1,96 @@
 "use client";
 
-import React, { useState } from "react";
-import { motion } from "framer-motion";
+import React, { Suspense, useEffect, useMemo, useRef, useState } from "react";
+import { Canvas, useFrame } from "@react-three/fiber";
+import { ContactShadows, Environment, Lightformer, OrbitControls, useGLTF } from "@react-three/drei";
+import * as THREE from "three";
 import { Check, ExternalLink, Minus, Plus, Ruler, ShoppingBag } from "lucide-react";
 import { AUTHORIZED_RETAILERS, PRODUCT_VARIANTS } from "@/data/product";
 import { useStore } from "@/context/StoreContext";
 import { storeAudio } from "@/lib/audio";
+import { createCanisterLabelTexture } from "@/components/three/CanisterTexture";
 
-const GALLERY_IMAGES = [
-  {
-    src: "/images/colgate-super-rakshak.png",
-    alt: "Colgate Super Rakshak Toothpowder Front View",
-    caption: "Authentic Canister",
-  },
-  {
-    src: "/images/colgate-super-rakshak.png",
-    alt: "Colgate Super Rakshak Calcium + Minerals Badge",
-    caption: "Calcium + Minerals",
-  },
-];
+function InteractiveBottleModel({ weightGrams }: { weightGrams: number }) {
+  const groupRef = useRef<THREE.Group>(null);
+  const gltf = useGLTF("/models/colgate-canister.glb");
+  const weightLabel = `${weightGrams}g`;
+  const labelTexture = useMemo(() => createCanisterLabelTexture(weightLabel), [weightLabel]);
+
+  const canisterScene = useMemo(() => {
+    const cloned = gltf.scene.clone(true);
+    cloned.traverse((child) => {
+      if ((child as THREE.Mesh).isMesh) {
+        const mesh = child as THREE.Mesh;
+        mesh.castShadow = true;
+        if (mesh.name === "CanisterBody") {
+          mesh.material = new THREE.MeshPhysicalMaterial({
+            map: labelTexture,
+            roughness: 0.22,
+            metalness: 0.04,
+            clearcoat: 0.45,
+          });
+        } else if (mesh.name === "BottomRim") {
+          mesh.material = new THREE.MeshStandardMaterial({
+            color: "#e2e8f0",
+            metalness: 0.9,
+            roughness: 0.16,
+          });
+        } else {
+          mesh.material = new THREE.MeshPhysicalMaterial({
+            color: "#d9141b",
+            roughness: 0.18,
+            clearcoat: 0.65,
+          });
+        }
+      }
+    });
+    return cloned;
+  }, [gltf.scene, labelTexture]);
+
+  useEffect(() => {
+    return () => {
+      labelTexture.dispose();
+    };
+  }, [labelTexture]);
+
+  // Distinct physical bottle proportions for 50g, 100g, and 200g
+  const targetScale: [number, number, number] =
+    weightGrams === 50
+      ? [0.78, 0.76, 0.78]
+      : weightGrams === 200
+      ? [1.22, 1.28, 1.22]
+      : [1.0, 1.0, 1.0];
+
+  useFrame((_, delta) => {
+    if (!groupRef.current) return;
+    groupRef.current.scale.x = THREE.MathUtils.lerp(
+      groupRef.current.scale.x,
+      targetScale[0],
+      Math.min(1, delta * 7)
+    );
+    groupRef.current.scale.y = THREE.MathUtils.lerp(
+      groupRef.current.scale.y,
+      targetScale[1],
+      Math.min(1, delta * 7)
+    );
+    groupRef.current.scale.z = THREE.MathUtils.lerp(
+      groupRef.current.scale.z,
+      targetScale[2],
+      Math.min(1, delta * 7)
+    );
+    groupRef.current.rotation.y += delta * 0.45;
+  });
+
+  return (
+    <group ref={groupRef} position={[0, -0.68, 0]}>
+      <primitive object={canisterScene} />
+    </group>
+  );
+}
 
 export function ShoppingSection() {
-  const { selectedVariant, setSelectedVariant, addToCart, reducedMotion } = useStore();
+  const { selectedVariant, setSelectedVariant, addToCart } = useStore();
   const [quantity, setQuantity] = useState(1);
-  const [activeImg, setActiveImg] = useState(0);
-
-  // Physical bottle/canister scale proportional to selected pack weight
-  const sizeScale =
-    selectedVariant.weightGrams === 50
-      ? 0.72
-      : selectedVariant.weightGrams === 200
-      ? 1.16
-      : 0.94;
-
-  const zoomMultiplier = activeImg === 1 ? 1.15 : 1.0;
 
   return (
     <section
@@ -41,69 +98,38 @@ export function ShoppingSection() {
       className="relative z-10 border-t border-amber-200/15 bg-gradient-to-b from-white via-slate-50 to-white px-6 py-24 md:px-16"
     >
       <div className="mx-auto grid max-w-6xl items-center gap-12 lg:grid-cols-2">
-        {/* Luxury Interactive Size Stage */}
+        {/* Live 3D Interactive Bottle Size Showcase (No zoom hack — real 3D model proportions!) */}
         <div>
-          <div className="relative flex aspect-square flex-col items-center justify-center overflow-hidden rounded-3xl border border-amber-200/40 bg-gradient-to-b from-[#3b0307] via-[#4a0409] to-[#240104] p-10 shadow-2xl">
-            {/* Soft luxury ceiling spotlight glow inside preview */}
-            <div className="pointer-events-none absolute top-0 left-1/2 h-44 w-44 -translate-x-1/2 rounded-full bg-amber-200/20 blur-3xl" />
+          <div className="relative aspect-square overflow-hidden rounded-3xl border border-amber-200/40 bg-gradient-to-b from-[#3b0307] via-[#4a0409] to-[#240104] shadow-2xl">
+            <Canvas shadows camera={{ position: [0, 0.45, 2.8], fov: 38 }}>
+              <ambientLight intensity={0.65} />
+              <spotLight position={[0, 4, 2]} intensity={3.5} angle={0.45} penumbra={0.6} castShadow />
+              <Environment resolution={128}>
+                <Lightformer form="rect" intensity={2} position={[0, 3, 2]} scale={[5, 2, 1]} color="#ffffff" />
+              </Environment>
+              <Suspense fallback={null}>
+                <InteractiveBottleModel weightGrams={selectedVariant.weightGrams} />
+                <ContactShadows position={[0, -0.7, 0]} opacity={0.45} scale={4} blur={2} />
+              </Suspense>
+              <OrbitControls enableZoom={false} enablePan={false} minPolarAngle={Math.PI / 3} maxPolarAngle={Math.PI / 1.85} />
+            </Canvas>
 
-            <motion.div
-              animate={{ scale: sizeScale * zoomMultiplier }}
-              transition={
-                reducedMotion
-                  ? { duration: 0.05 }
-                  : { type: "spring", stiffness: 220, damping: 20 }
-              }
-              className="relative z-10 flex items-center justify-center"
-            >
-              <img
-                src={GALLERY_IMAGES[activeImg].src}
-                alt={GALLERY_IMAGES[activeImg].alt}
-                className="h-64 w-auto object-contain drop-shadow-[0_24px_35px_rgba(0,0,0,0.65)]"
-              />
-            </motion.div>
-
-            {/* Luxury Pedestal Reflection Line */}
-            <div className="mt-4 h-1 w-44 rounded-full bg-gradient-to-r from-transparent via-amber-300/60 to-transparent" />
-
-            {/* Top-left Gallery Caption */}
-            <span className="absolute top-5 left-5 rounded-full border border-amber-200/30 bg-black/35 px-3.5 py-1 text-xs font-bold text-amber-100 backdrop-blur-md">
-              {GALLERY_IMAGES[activeImg].caption} • {selectedVariant.size}
+            {/* Top-left Pack Label */}
+            <span className="pointer-events-none absolute top-5 left-5 rounded-full border border-amber-200/30 bg-black/40 px-3.5 py-1 text-xs font-bold text-amber-100 backdrop-blur-md">
+              3D Canister • {selectedVariant.size}
             </span>
 
-            {/* Bottom-left Live Bottle Size & Dimensions Readout */}
-            <div className="absolute bottom-5 left-5 flex items-center gap-2 rounded-full border border-white/15 bg-black/40 px-3.5 py-1.5 text-xs font-semibold text-white backdrop-blur-md">
+            {/* Bottom-left Live Dimensions Readout */}
+            <div className="pointer-events-none absolute bottom-5 left-5 flex items-center gap-2 rounded-full border border-white/15 bg-black/45 px-3.5 py-1.5 text-xs font-semibold text-white backdrop-blur-md">
               <Ruler className="h-3.5 w-3.5 text-amber-300" />
               <span>
-                Pack Size: <strong className="text-amber-300">{selectedVariant.size}</strong> (
-                {selectedVariant.dimensions})
+                <strong className="text-amber-300">{selectedVariant.size}</strong> ({selectedVariant.dimensions})
               </span>
             </div>
 
-            <span className="absolute right-5 bottom-5 rounded-full bg-emerald-500/20 px-3 py-1 text-[11px] font-bold text-emerald-200 ring-1 ring-emerald-400/30 backdrop-blur-md">
-              100% Vegetarian
+            <span className="pointer-events-none absolute right-5 bottom-5 rounded-full bg-emerald-500/20 px-3 py-1 text-[11px] font-bold text-emerald-200 ring-1 ring-emerald-400/30 backdrop-blur-md">
+              Drag to rotate
             </span>
-          </div>
-
-          <div className="mt-4 flex gap-3">
-            {GALLERY_IMAGES.map((img, i) => (
-              <button
-                key={img.caption}
-                onClick={() => setActiveImg(i)}
-                className={`flex items-center gap-3 rounded-2xl border px-4 py-2.5 text-left transition ${
-                  activeImg === i
-                    ? "border-[#b91018] bg-red-50/70"
-                    : "border-slate-200 bg-white hover:border-slate-300"
-                }`}
-              >
-                <img
-                  src={img.src}
-                  alt={img.alt}
-                  className="h-10 w-10 rounded-lg object-contain"
-                />
-                <span className="text-xs font-bold text-slate-800">{img.caption}</span>
-              </button>
-            ))}
           </div>
         </div>
 
@@ -130,14 +156,14 @@ export function ShoppingSection() {
             </span>
           </div>
 
-          {/* Verified Size Selector (dynamically resizes the canister!) */}
+          {/* Verified Size Selector */}
           <div className="mt-7">
             <div className="flex items-center justify-between">
               <p className="text-xs font-extrabold uppercase tracking-wider text-slate-700">
-                Select Pack Size (Live Bottle Preview)
+                Select Pack Size
               </p>
               <span className="text-[11px] font-semibold text-[#b91018]">
-                Click a size to compare
+                Bottle size updates live in 3D
               </span>
             </div>
             <div className="mt-3 grid grid-cols-3 gap-3">
