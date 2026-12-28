@@ -48,7 +48,7 @@ export function MallEnvironment() {
           depthScale={1.0}
           minDepthThreshold={0.4}
           maxDepthThreshold={1.4}
-          color="#290205"
+          color="#240104"
           metalness={0.28}
           mirror={0.55}
         />
@@ -57,7 +57,7 @@ export function MallEnvironment() {
       {/* Subtle Red Carpet Runner leading into the store */}
       <mesh rotation={[-Math.PI / 2, 0, 0]} position={[0, 0.005, 5.2]} receiveShadow>
         <planeGeometry args={[2.8, 10.5]} />
-        <meshStandardMaterial color="#7f0a10" roughness={0.85} metalness={0.02} />
+        <meshStandardMaterial color="#59060b" roughness={0.85} metalness={0.02} />
       </mesh>
 
       {/* Mall Atrium Columns (Left & Right) */}
@@ -73,12 +73,12 @@ export function MallEnvironment() {
           {/* Column base */}
           <mesh position={[0, 0.35, 0]} castShadow receiveShadow>
             <boxGeometry args={[1.25, 0.7, 1.25]} />
-            <meshStandardMaterial color="#380307" roughness={0.28} />
+            <meshStandardMaterial color="#3b0307" roughness={0.28} />
           </mesh>
           {/* Main shaft */}
           <mesh position={[0, 4.5, 0]} castShadow receiveShadow>
             <cylinderGeometry args={[0.48, 0.52, 8.4, 32]} />
-            <meshStandardMaterial color="#59060b" roughness={0.26} />
+            <meshStandardMaterial color="#3b0307" roughness={0.26} />
           </mesh>
           {/* Warm champagne/brass accent ring */}
           <mesh position={[0, 4.2, 0]}>
@@ -91,18 +91,30 @@ export function MallEnvironment() {
             <meshStandardMaterial
               color="#fff7ed"
               emissive="#fde68a"
-              emissiveIntensity={0.9}
+              emissiveIntensity={0.85}
             />
           </mesh>
         </group>
       ))}
 
-      {/* Mall Atrium Skylight Ribs Overhead */}
+      {/* Mall Atrium Skylight Ribs Overhead with Luxury Recessed Gold Downlights */}
       {[4, 8, 12, 16, 20].map((rz, idx) => (
-        <mesh key={idx} position={[0, 8.8, rz]}>
-          <boxGeometry args={[26, 0.32, 0.45]} />
-          <meshStandardMaterial color="#380307" roughness={0.35} metalness={0.25} />
-        </mesh>
+        <group key={idx} position={[0, 8.8, rz]}>
+          <mesh>
+            <boxGeometry args={[26, 0.32, 0.45]} />
+            <meshStandardMaterial color="#3b0307" roughness={0.35} metalness={0.25} />
+          </mesh>
+          {[-4, 0, 4].map((lx, lIdx) => (
+            <mesh key={lIdx} position={[lx, -0.17, 0]} rotation={[Math.PI / 2, 0, 0]}>
+              <circleGeometry args={[0.18, 24]} />
+              <meshStandardMaterial
+                color="#fffbeb"
+                emissive="#fde68a"
+                emissiveIntensity={1.4}
+              />
+            </mesh>
+          ))}
+        </group>
       ))}
 
       {/* Storefront Facade at z = 2.5 */}

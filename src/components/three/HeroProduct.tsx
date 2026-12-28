@@ -12,7 +12,7 @@ interface HeroProductProps {
 }
 
 export function HeroProduct({ position = [0, 0, -4.6] }: HeroProductProps) {
-  const { scrollProgress, reducedMotion, setHoveredProductLabel } = useStore();
+  const { scrollProgress, reducedMotion, setHoveredProductLabel, selectedVariant } = useStore();
   const canisterRef = useRef<THREE.Group>(null);
 
   const gltf = useGLTF("/models/colgate-canister.glb");
@@ -77,6 +77,20 @@ export function HeroProduct({ position = [0, 0, -4.6] }: HeroProductProps) {
       targetY + hoverBob,
       Math.min(1, delta * 5)
     );
+
+    // Smooth size transition when user picks 50g / 100g / 200g
+    const targetScale =
+      selectedVariant.weightGrams === 50
+        ? 1.05
+        : selectedVariant.weightGrams === 200
+        ? 1.62
+        : 1.32;
+    const nextScale = THREE.MathUtils.lerp(
+      canisterRef.current.scale.x,
+      targetScale,
+      Math.min(1, delta * 6)
+    );
+    canisterRef.current.scale.setScalar(nextScale);
 
     // Scroll-driven 360-degree rotation (peak in Section 3)
     const spinScroll = THREE.MathUtils.clamp((scrollProgress - 0.3) / 0.35, 0, 1);

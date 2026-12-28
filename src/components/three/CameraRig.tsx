@@ -63,8 +63,8 @@ export function CameraRig() {
   const { camera, scene, pointer } = useThree();
   const currentLook = useRef(new THREE.Vector3(0, 2.2, 2.0));
 
-  const mallBg = useRef(new THREE.Color("#420307"));
-  const clinicalBg = useRef(new THREE.Color("#56050a"));
+  const mallBg = useRef(new THREE.Color("#3b0307"));
+  const clinicalBg = useRef(new THREE.Color("#3b0307"));
   const tempColor = useRef(new THREE.Color());
 
   useFrame((_, delta) => {

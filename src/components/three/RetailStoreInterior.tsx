@@ -94,13 +94,18 @@ export function RetailStoreInterior() {
       {/* Store Back Wall (z = -9.5) */}
       <mesh position={[0, 2.6, -9.5]} receiveShadow>
         <boxGeometry args={[28, 8.0, 0.25]} />
-        <meshStandardMaterial color="#420307" roughness={0.28} />
+        <meshStandardMaterial color="#3b0307" roughness={0.28} />
       </mesh>
 
       {/* Back Wall Colgate Luxury Feature Arch */}
       <mesh position={[0, 2.8, -9.35]}>
         <boxGeometry args={[6.2, 4.4, 0.08]} />
-        <meshStandardMaterial color="#61070d" roughness={0.22} />
+        <meshStandardMaterial color="#4a0409" roughness={0.22} />
+      </mesh>
+      {/* Champagne Gold Arch Frame */}
+      <mesh position={[0, 5.02, -9.32]}>
+        <boxGeometry args={[6.24, 0.05, 0.1]} />
+        <meshStandardMaterial color="#d4af37" metalness={0.9} roughness={0.2} />
       </mesh>
       <Text
         position={[0, 4.25, -9.28]}
@@ -126,41 +131,57 @@ export function RetailStoreInterior() {
       {/* Left & Right Store Walls */}
       <mesh position={[-7.1, 2.6, -3.5]} receiveShadow>
         <boxGeometry args={[0.25, 5.2, 12.2]} />
-        <meshStandardMaterial color="#4d0409" roughness={0.3} />
+        <meshStandardMaterial color="#3b0307" roughness={0.3} />
       </mesh>
       <mesh position={[7.1, 2.6, -3.5]} receiveShadow>
         <boxGeometry args={[0.25, 5.2, 12.2]} />
-        <meshStandardMaterial color="#4d0409" roughness={0.3} />
+        <meshStandardMaterial color="#3b0307" roughness={0.3} />
       </mesh>
 
       {/* Store Ceiling with Flush Recessed Linear Light Panels */}
       <mesh position={[0, 5.2, -3.5]}>
         <boxGeometry args={[14.4, 0.25, 12.2]} />
-        <meshStandardMaterial color="#300205" roughness={0.4} />
+        <meshStandardMaterial color="#3b0307" roughness={0.4} />
       </mesh>
       {[-6.5, -3.5, -0.5].map((lz, i) => (
         <mesh key={i} position={[0, 5.05, lz]}>
-          <boxGeometry args={[8.5, 0.04, 0.3]} />
+          <boxGeometry args={[8.5, 0.04, 0.22]} />
           <meshStandardMaterial
             color="#fff7ed"
             emissive="#fde68a"
-            emissiveIntensity={1.1}
+            emissiveIntensity={1.0}
           />
         </mesh>
       ))}
 
-      {/* Flush Recessed Ceiling Light directly above Hero Product (no hanging fixture model) */}
+      {/* Luxury Double-Halo Recessed Architectural Ceiling Light above Hero Product */}
       <group position={[0, 5.06, -4.6]}>
+        {/* Outer Champagne-Gold Architectural Bezel */}
         <mesh rotation={[Math.PI / 2, 0, 0]}>
-          <ringGeometry args={[0.55, 0.65, 48]} />
-          <meshStandardMaterial color="#d4af37" metalness={0.9} roughness={0.2} />
+          <ringGeometry args={[1.05, 1.18, 64]} />
+          <meshStandardMaterial color="#d4af37" metalness={0.92} roughness={0.18} />
         </mesh>
-        <mesh rotation={[Math.PI / 2, 0, 0]} position={[0, -0.005, 0]}>
-          <circleGeometry args={[0.55, 48]} />
+        {/* Warm Recessed Cove Halo */}
+        <mesh rotation={[Math.PI / 2, 0, 0]} position={[0, -0.004, 0]}>
+          <ringGeometry args={[0.72, 1.05, 64]} />
           <meshStandardMaterial
             color="#fffbeb"
+            emissive="#fde68a"
+            emissiveIntensity={1.6}
+          />
+        </mesh>
+        {/* Inner Gold Trim Ring */}
+        <mesh rotation={[Math.PI / 2, 0, 0]} position={[0, -0.006, 0]}>
+          <ringGeometry args={[0.58, 0.72, 64]} />
+          <meshStandardMaterial color="#d4af37" metalness={0.92} roughness={0.18} />
+        </mesh>
+        {/* Center Warm Alabaster Spotlight Lens */}
+        <mesh rotation={[Math.PI / 2, 0, 0]} position={[0, -0.008, 0]}>
+          <circleGeometry args={[0.58, 64]} />
+          <meshStandardMaterial
+            color="#fffef7"
             emissive="#fef3c7"
-            emissiveIntensity={2.2}
+            emissiveIntensity={2.4}
           />
         </mesh>
       </group>
