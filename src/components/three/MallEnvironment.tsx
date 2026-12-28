@@ -43,14 +43,14 @@ export function MallEnvironment() {
           blur={[320, 100]}
           resolution={512}
           mixBlur={0.85}
-          mixStrength={26}
-          roughness={0.22}
+          mixStrength={28}
+          roughness={0.2}
           depthScale={1.0}
           minDepthThreshold={0.4}
           maxDepthThreshold={1.4}
-          color="#ece8e1"
-          metalness={0.18}
-          mirror={0.45}
+          color="#4a060a"
+          metalness={0.22}
+          mirror={0.5}
         />
       </mesh>
 

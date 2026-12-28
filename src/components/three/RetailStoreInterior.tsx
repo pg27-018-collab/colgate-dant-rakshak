@@ -93,17 +93,17 @@ export function RetailStoreInterior() {
     <group>
       {/* Store Back Wall (z = -9.5) */}
       <mesh position={[0, 2.6, -9.5]} receiveShadow>
-        <boxGeometry args={[14.4, 5.2, 0.25]} />
-        <meshStandardMaterial color="#ffffff" roughness={0.25} />
+        <boxGeometry args={[28, 8.0, 0.25]} />
+        <meshStandardMaterial color="#8c0c12" roughness={0.28} />
       </mesh>
 
-      {/* Back Wall Colgate Red Feature Arch */}
+      {/* Back Wall Colgate Luxury Feature Arch */}
       <mesh position={[0, 2.8, -9.35]}>
-        <boxGeometry args={[5.8, 4.2, 0.08]} />
-        <meshStandardMaterial color="#d9141b" roughness={0.22} />
+        <boxGeometry args={[6.2, 4.4, 0.08]} />
+        <meshStandardMaterial color="#b91018" roughness={0.22} />
       </mesh>
       <Text
-        position={[0, 4.15, -9.28]}
+        position={[0, 4.25, -9.28]}
         fontSize={0.5}
         color="#ffffff"
         anchorX="center"
@@ -113,12 +113,12 @@ export function RetailStoreInterior() {
         Colgate DANT RAKSHAK
       </Text>
       <Text
-        position={[0, 3.55, -9.28]}
+        position={[0, 3.65, -9.28]}
         fontSize={0.18}
-        color="#e0f2fe"
+        color="#fef08a"
         anchorX="center"
         anchorY="middle"
-        letterSpacing={0.12}
+        letterSpacing={0.14}
       >
         CALCIUM + MINERALS • STRONGER HEALTHIER TEETH
       </Text>
@@ -126,17 +126,17 @@ export function RetailStoreInterior() {
       {/* Left & Right Store Walls */}
       <mesh position={[-7.1, 2.6, -3.5]} receiveShadow>
         <boxGeometry args={[0.25, 5.2, 12.2]} />
-        <meshStandardMaterial color="#f8fafc" roughness={0.28} />
+        <meshStandardMaterial color="#9e0e15" roughness={0.3} />
       </mesh>
       <mesh position={[7.1, 2.6, -3.5]} receiveShadow>
         <boxGeometry args={[0.25, 5.2, 12.2]} />
-        <meshStandardMaterial color="#f8fafc" roughness={0.28} />
+        <meshStandardMaterial color="#9e0e15" roughness={0.3} />
       </mesh>
 
       {/* Store Ceiling with Recessed Linear Light Panels */}
       <mesh position={[0, 5.2, -3.5]}>
         <boxGeometry args={[14.4, 0.25, 12.2]} />
-        <meshStandardMaterial color="#f1f5f9" roughness={0.4} />
+        <meshStandardMaterial color="#70090e" roughness={0.4} />
       </mesh>
       {[-6.5, -3.5, -0.5].map((lz, i) => (
         <mesh key={i} position={[0, 5.05, lz]}>

@@ -129,9 +129,8 @@ export function ScrollStorySections() {
         className="relative flex min-h-screen items-end justify-center px-6 pb-16 pt-28 md:items-center md:justify-start md:px-16 lg:px-24"
       >
         <div className="max-w-xl rounded-3xl border border-white/60 bg-white/75 p-8 shadow-2xl shadow-slate-900/10 backdrop-blur-xl md:p-10">
-          <div className="inline-flex items-center gap-2 rounded-full bg-red-50 px-3.5 py-1 text-[11px] font-extrabold uppercase tracking-widest text-[#d9141b]">
-            <Sparkles className="h-3.5 w-3.5" />
-            <span>Colgate Flagship Mall Destination</span>
+          <div className="inline-flex items-center gap-2 rounded-full border border-amber-200/80 bg-red-50/90 px-3.5 py-1 text-[11px] font-extrabold uppercase tracking-widest text-[#b91018]">
+            <span>Colgate Flagship Boutique</span>
           </div>
           <h1 className="mt-4 text-4xl font-black tracking-tight text-slate-900 sm:text-5xl">
             ENTER THE WORLD OF{" "}
