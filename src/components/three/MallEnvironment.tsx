@@ -43,21 +43,21 @@ export function MallEnvironment() {
           blur={[320, 100]}
           resolution={512}
           mixBlur={0.85}
-          mixStrength={28}
-          roughness={0.2}
+          mixStrength={32}
+          roughness={0.18}
           depthScale={1.0}
           minDepthThreshold={0.4}
           maxDepthThreshold={1.4}
-          color="#4a060a"
-          metalness={0.22}
-          mirror={0.5}
+          color="#290205"
+          metalness={0.28}
+          mirror={0.55}
         />
       </mesh>
 
       {/* Subtle Red Carpet Runner leading into the store */}
       <mesh rotation={[-Math.PI / 2, 0, 0]} position={[0, 0.005, 5.2]} receiveShadow>
         <planeGeometry args={[2.8, 10.5]} />
-        <meshStandardMaterial color="#b91c1c" roughness={0.85} metalness={0.02} />
+        <meshStandardMaterial color="#7f0a10" roughness={0.85} metalness={0.02} />
       </mesh>
 
       {/* Mall Atrium Columns (Left & Right) */}
@@ -73,17 +73,17 @@ export function MallEnvironment() {
           {/* Column base */}
           <mesh position={[0, 0.35, 0]} castShadow receiveShadow>
             <boxGeometry args={[1.25, 0.7, 1.25]} />
-            <meshStandardMaterial color="#d6d0c4" roughness={0.3} />
+            <meshStandardMaterial color="#380307" roughness={0.28} />
           </mesh>
           {/* Main shaft */}
           <mesh position={[0, 4.5, 0]} castShadow receiveShadow>
             <cylinderGeometry args={[0.48, 0.52, 8.4, 32]} />
-            <meshStandardMaterial color="#f5f2eb" roughness={0.25} />
+            <meshStandardMaterial color="#59060b" roughness={0.26} />
           </mesh>
           {/* Warm champagne/brass accent ring */}
           <mesh position={[0, 4.2, 0]}>
             <cylinderGeometry args={[0.51, 0.51, 0.14, 32]} />
-            <meshStandardMaterial color="#d4af37" roughness={0.25} metalness={0.85} />
+            <meshStandardMaterial color="#d4af37" roughness={0.22} metalness={0.88} />
           </mesh>
           {/* Vertical architectural light strip */}
           <mesh position={[cx < 0 ? 0.49 : -0.49, 4.5, 0]}>
@@ -91,7 +91,7 @@ export function MallEnvironment() {
             <meshStandardMaterial
               color="#fff7ed"
               emissive="#fde68a"
-              emissiveIntensity={1.1}
+              emissiveIntensity={0.9}
             />
           </mesh>
         </group>
@@ -101,7 +101,7 @@ export function MallEnvironment() {
       {[4, 8, 12, 16, 20].map((rz, idx) => (
         <mesh key={idx} position={[0, 8.8, rz]}>
           <boxGeometry args={[26, 0.32, 0.45]} />
-          <meshStandardMaterial color="#e5e0d8" roughness={0.35} metalness={0.2} />
+          <meshStandardMaterial color="#380307" roughness={0.35} metalness={0.25} />
         </mesh>
       ))}
 

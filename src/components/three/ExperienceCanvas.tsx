@@ -56,11 +56,11 @@ export function ExperienceCanvas() {
         camera={{ position: [0, 2.1, 13.5], fov: 44, near: 0.1, far: 120 }}
         gl={{ antialias: true, powerPreference: "high-performance" }}
       >
-        <color attach="background" args={["#8c0c12"]} />
-        <fog attach="fog" args={["#8c0c12", 18, 52]} />
+        <color attach="background" args={["#420307"]} />
+        <fog attach="fog" args={["#420307", 16, 48]} />
 
-        {/* Architectural & Retail Lighting */}
-        <ambientLight intensity={0.65} />
+        {/* Architectural & Luxury Boutique Lighting */}
+        <ambientLight intensity={0.38} />
         <directionalLight
           position={[6, 12, 10]}
           intensity={1.35}

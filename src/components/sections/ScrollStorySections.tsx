@@ -128,27 +128,27 @@ export function ScrollStorySections() {
         id="hero"
         className="relative flex min-h-screen items-end justify-center px-6 pb-16 pt-28 md:items-center md:justify-start md:px-16 lg:px-24"
       >
-        <div className="max-w-xl rounded-3xl border border-white/60 bg-white/75 p-8 shadow-2xl shadow-slate-900/10 backdrop-blur-xl md:p-10">
-          <div className="inline-flex items-center gap-2 rounded-full border border-amber-200/80 bg-red-50/90 px-3.5 py-1 text-[11px] font-extrabold uppercase tracking-widest text-[#b91018]">
+        <div className="max-w-xl rounded-3xl border border-amber-200/25 bg-[#380307]/80 p-8 text-white shadow-2xl shadow-black/40 backdrop-blur-xl md:p-10">
+          <div className="inline-flex items-center gap-2 rounded-full border border-amber-300/40 bg-amber-300/10 px-3.5 py-1 text-[11px] font-extrabold uppercase tracking-widest text-amber-200">
             <span>Colgate Flagship Boutique</span>
           </div>
-          <h1 className="mt-4 text-4xl font-black tracking-tight text-slate-900 sm:text-5xl">
+          <h1 className="mt-4 text-4xl font-black tracking-tight text-white sm:text-5xl">
             ENTER THE WORLD OF{" "}
-            <span className="text-[#d9141b]">STRONGER SMILES</span>
+            <span className="text-amber-300">STRONGER SMILES</span>
           </h1>
-          <p className="mt-4 text-base font-medium leading-relaxed text-slate-700 sm:text-lg">
+          <p className="mt-4 text-base font-medium leading-relaxed text-red-100/90 sm:text-lg">
             Your everyday guardian for a healthier smile.
           </p>
           <div className="mt-7 flex flex-wrap items-center gap-4">
             <button
               onClick={handleEnterStore}
-              className="group inline-flex items-center gap-2.5 rounded-full bg-[#d9141b] px-7 py-3.5 text-sm font-extrabold tracking-wide text-white shadow-lg shadow-red-600/30 transition hover:scale-[1.02] hover:bg-red-700"
+              className="group inline-flex items-center gap-2.5 rounded-full bg-gradient-to-r from-[#d9141b] to-[#b91018] px-7 py-3.5 text-sm font-extrabold tracking-wide text-white ring-1 ring-amber-200/40 shadow-lg shadow-black/30 transition hover:scale-[1.02] hover:from-red-600 hover:to-red-700"
             >
               <span>ENTER STORE</span>
               <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
             </button>
-            <span className="flex items-center gap-1.5 text-xs font-semibold text-slate-500">
-              <ArrowDown className="h-3.5 w-3.5 animate-bounce text-[#d9141b]" />
+            <span className="flex items-center gap-1.5 text-xs font-semibold text-amber-200/80">
+              <ArrowDown className="h-3.5 w-3.5 animate-bounce text-amber-300" />
               Or scroll to walk inside
             </span>
           </div>

@@ -89,13 +89,22 @@ export function HeroProduct({ position = [0, 0, -4.6] }: HeroProductProps) {
     );
   });
 
+  const spotTarget = useMemo(() => {
+    const obj = new THREE.Object3D();
+    obj.position.set(0, 1.35, 0);
+    return obj;
+  }, []);
+
   return (
     <group position={position}>
+      {/* Fixed Spotlight Target (does NOT rotate with canister) */}
+      <primitive object={spotTarget} />
+
       {/* Minimal Luxury Display Pedestal */}
       <group position={[0, 0, 0]}>
         <mesh position={[0, 0.08, 0]} receiveShadow castShadow>
           <cylinderGeometry args={[1.15, 1.25, 0.16, 64]} />
-          <meshStandardMaterial color="#f8fafc" roughness={0.15} metalness={0.12} />
+          <meshStandardMaterial color="#2b0205" roughness={0.18} metalness={0.25} />
         </mesh>
 
         {/* Champagne Gold Accent Ring */}
@@ -104,7 +113,7 @@ export function HeroProduct({ position = [0, 0, -4.6] }: HeroProductProps) {
           <meshStandardMaterial
             color="#d4af37"
             roughness={0.2}
-            metalness={0.88}
+            metalness={0.9}
           />
         </mesh>
 
@@ -119,19 +128,19 @@ export function HeroProduct({ position = [0, 0, -4.6] }: HeroProductProps) {
           />
         </mesh>
 
-        {/* Top Illuminated Ring */}
+        {/* Top Illuminated Gold-Warm Disc */}
         <mesh position={[0, 1.12, 0]} receiveShadow>
           <cylinderGeometry args={[0.85, 0.85, 0.035, 64]} />
           <meshStandardMaterial
-            color="#fff7ed"
+            color="#fffbeb"
             emissive="#fde68a"
-            emissiveIntensity={0.35}
+            emissiveIntensity={0.45}
             roughness={0.12}
           />
         </mesh>
       </group>
 
-      {/* Hero Colgate Super Rakshak GLB Canister (clean, no distracting sparkles/balls) */}
+      {/* Hero Colgate Super Rakshak GLB Canister (rotates independently) */}
       <group
         ref={canisterRef}
         position={[0, 1.16, 0]}
@@ -145,13 +154,15 @@ export function HeroProduct({ position = [0, 0, -4.6] }: HeroProductProps) {
         <primitive object={canisterScene} />
       </group>
 
-      {/* Studio Key Spotlight */}
+      {/* Fixed Ceiling Spotlight (stationary in world space, never rotates with product) */}
       <spotLight
-        position={[1.8, 5.2, -2.2]}
-        angle={0.42}
-        penumbra={0.65}
-        intensity={3.2}
-        color="#ffffff"
+        position={[0, 5.0, 0]}
+        target={spotTarget}
+        angle={0.36}
+        penumbra={0.55}
+        intensity={4.5}
+        distance={12}
+        color="#fff8eb"
         castShadow
       />
     </group>

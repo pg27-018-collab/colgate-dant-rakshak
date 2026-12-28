@@ -94,13 +94,13 @@ export function RetailStoreInterior() {
       {/* Store Back Wall (z = -9.5) */}
       <mesh position={[0, 2.6, -9.5]} receiveShadow>
         <boxGeometry args={[28, 8.0, 0.25]} />
-        <meshStandardMaterial color="#8c0c12" roughness={0.28} />
+        <meshStandardMaterial color="#420307" roughness={0.28} />
       </mesh>
 
       {/* Back Wall Colgate Luxury Feature Arch */}
       <mesh position={[0, 2.8, -9.35]}>
         <boxGeometry args={[6.2, 4.4, 0.08]} />
-        <meshStandardMaterial color="#b91018" roughness={0.22} />
+        <meshStandardMaterial color="#61070d" roughness={0.22} />
       </mesh>
       <Text
         position={[0, 4.25, -9.28]}
@@ -126,28 +126,44 @@ export function RetailStoreInterior() {
       {/* Left & Right Store Walls */}
       <mesh position={[-7.1, 2.6, -3.5]} receiveShadow>
         <boxGeometry args={[0.25, 5.2, 12.2]} />
-        <meshStandardMaterial color="#9e0e15" roughness={0.3} />
+        <meshStandardMaterial color="#4d0409" roughness={0.3} />
       </mesh>
       <mesh position={[7.1, 2.6, -3.5]} receiveShadow>
         <boxGeometry args={[0.25, 5.2, 12.2]} />
-        <meshStandardMaterial color="#9e0e15" roughness={0.3} />
+        <meshStandardMaterial color="#4d0409" roughness={0.3} />
       </mesh>
 
-      {/* Store Ceiling with Recessed Linear Light Panels */}
+      {/* Store Ceiling with Flush Recessed Linear Light Panels */}
       <mesh position={[0, 5.2, -3.5]}>
         <boxGeometry args={[14.4, 0.25, 12.2]} />
-        <meshStandardMaterial color="#70090e" roughness={0.4} />
+        <meshStandardMaterial color="#300205" roughness={0.4} />
       </mesh>
       {[-6.5, -3.5, -0.5].map((lz, i) => (
         <mesh key={i} position={[0, 5.05, lz]}>
-          <boxGeometry args={[8.5, 0.04, 0.35]} />
+          <boxGeometry args={[8.5, 0.04, 0.3]} />
           <meshStandardMaterial
-            color="#ffffff"
-            emissive="#f0f9ff"
-            emissiveIntensity={1.6}
+            color="#fff7ed"
+            emissive="#fde68a"
+            emissiveIntensity={1.1}
           />
         </mesh>
       ))}
+
+      {/* Flush Recessed Ceiling Light directly above Hero Product (no hanging fixture model) */}
+      <group position={[0, 5.06, -4.6]}>
+        <mesh rotation={[Math.PI / 2, 0, 0]}>
+          <ringGeometry args={[0.55, 0.65, 48]} />
+          <meshStandardMaterial color="#d4af37" metalness={0.9} roughness={0.2} />
+        </mesh>
+        <mesh rotation={[Math.PI / 2, 0, 0]} position={[0, -0.005, 0]}>
+          <circleGeometry args={[0.55, 48]} />
+          <meshStandardMaterial
+            color="#fffbeb"
+            emissive="#fef3c7"
+            emissiveIntensity={2.2}
+          />
+        </mesh>
+      </group>
 
       {/* Promotional LED Display Screens (Left & Right Walls) */}
       {[
