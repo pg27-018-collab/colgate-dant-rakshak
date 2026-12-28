@@ -91,24 +91,28 @@ export function RetailStoreInterior() {
 
   return (
     <group>
-      {/* Store Back Wall (z = -9.5) */}
+      {/* Store Back Wall (z = -9.5) — Warm Luxury Beige */}
       <mesh position={[0, 2.6, -9.5]} receiveShadow>
         <boxGeometry args={[28, 8.0, 0.25]} />
-        <meshStandardMaterial color="#3b0307" roughness={0.28} />
+        <meshStandardMaterial color="#efe7dc" roughness={0.32} />
       </mesh>
 
-      {/* Back Wall Colgate Luxury Feature Arch */}
-      <mesh position={[0, 2.8, -9.35]}>
-        <boxGeometry args={[6.2, 4.4, 0.08]} />
-        <meshStandardMaterial color="#4a0409" roughness={0.22} />
+      {/* Back Wall Colgate Red Feature Banner */}
+      <mesh position={[0, 2.9, -9.35]}>
+        <boxGeometry args={[6.4, 4.2, 0.08]} />
+        <meshStandardMaterial color="#ffffff" roughness={0.22} />
       </mesh>
-      {/* Champagne Gold Arch Frame */}
-      <mesh position={[0, 5.02, -9.32]}>
-        <boxGeometry args={[6.24, 0.05, 0.1]} />
+      <mesh position={[0, 4.05, -9.3]}>
+        <boxGeometry args={[6.4, 1.55, 0.06]} />
+        <meshStandardMaterial color="#d9141b" roughness={0.2} />
+      </mesh>
+      {/* Champagne Gold Arch Trim */}
+      <mesh position={[0, 5.02, -9.3]}>
+        <boxGeometry args={[6.44, 0.06, 0.1]} />
         <meshStandardMaterial color="#d4af37" metalness={0.9} roughness={0.2} />
       </mesh>
       <Text
-        position={[0, 4.25, -9.28]}
+        position={[0, 4.22, -9.24]}
         fontSize={0.5}
         color="#ffffff"
         anchorX="center"
@@ -118,7 +122,7 @@ export function RetailStoreInterior() {
         Colgate DANT RAKSHAK
       </Text>
       <Text
-        position={[0, 3.65, -9.28]}
+        position={[0, 3.65, -9.24]}
         fontSize={0.18}
         color="#fef08a"
         anchorX="center"
@@ -128,20 +132,20 @@ export function RetailStoreInterior() {
         CALCIUM + MINERALS • STRONGER HEALTHIER TEETH
       </Text>
 
-      {/* Left & Right Store Walls */}
+      {/* Left & Right Store Walls — Warm Luxury Beige */}
       <mesh position={[-7.1, 2.6, -3.5]} receiveShadow>
         <boxGeometry args={[0.25, 5.2, 12.2]} />
-        <meshStandardMaterial color="#3b0307" roughness={0.3} />
+        <meshStandardMaterial color="#efe7dc" roughness={0.32} />
       </mesh>
       <mesh position={[7.1, 2.6, -3.5]} receiveShadow>
         <boxGeometry args={[0.25, 5.2, 12.2]} />
-        <meshStandardMaterial color="#3b0307" roughness={0.3} />
+        <meshStandardMaterial color="#efe7dc" roughness={0.32} />
       </mesh>
 
-      {/* Store Ceiling with Flush Recessed Linear Light Panels */}
+      {/* Store Ceiling — Warm Ivory Beige */}
       <mesh position={[0, 5.2, -3.5]}>
         <boxGeometry args={[14.4, 0.25, 12.2]} />
-        <meshStandardMaterial color="#3b0307" roughness={0.4} />
+        <meshStandardMaterial color="#f5efe6" roughness={0.4} />
       </mesh>
       {[-6.5, -3.5, -0.5].map((lz, i) => (
         <mesh key={i} position={[0, 5.05, lz]}>

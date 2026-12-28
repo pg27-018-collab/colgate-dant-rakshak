@@ -6,6 +6,7 @@ import { ContactShadows, Environment, Lightformer } from "@react-three/drei";
 import { MallEnvironment } from "./MallEnvironment";
 import { RetailStoreInterior } from "./RetailStoreInterior";
 import { Shopkeeper } from "./Shopkeeper";
+import { Customer } from "./Customer";
 import { HeroProduct } from "./HeroProduct";
 import { CameraRig } from "./CameraRig";
 import { useStore } from "@/context/StoreContext";
@@ -109,6 +110,7 @@ export function ExperienceCanvas() {
           <MallEnvironment />
           <RetailStoreInterior />
           <Shopkeeper />
+          <Customer />
           <HeroProduct />
           <ContactShadows
             position={[0, 0.01, -4.6]}

@@ -64,7 +64,7 @@ export function CameraRig() {
   const currentLook = useRef(new THREE.Vector3(0, 2.2, 2.0));
 
   const mallBg = useRef(new THREE.Color("#3b0307"));
-  const clinicalBg = useRef(new THREE.Color("#3b0307"));
+  const interiorBeige = useRef(new THREE.Color("#e8dfd3"));
   const tempColor = useRef(new THREE.Color());
 
   useFrame((_, delta) => {
@@ -81,9 +81,9 @@ export function CameraRig() {
     currentLook.current.lerp(look, damp);
     camera.lookAt(currentLook.current);
 
-    // Transition atmosphere smoothly into crisp clinical oral-care blue-white in Section 5 (~0.75-0.88)
-    const clinicalWeight = Math.exp(-Math.pow((scrollProgress - 0.8) / 0.1, 2));
-    tempColor.current.copy(mallBg.current).lerp(clinicalBg.current, clinicalWeight);
+    // Smoothly transition from dark maroon Hero exterior to warm luxury beige interior
+    const interiorWeight = THREE.MathUtils.clamp((scrollProgress - 0.05) / 0.14, 0, 1);
+    tempColor.current.copy(mallBg.current).lerp(interiorBeige.current, interiorWeight);
     scene.background = tempColor.current;
     if (scene.fog && scene.fog instanceof THREE.Fog) {
       scene.fog.color.copy(tempColor.current);
