@@ -137,6 +137,16 @@ export function Footer() {
           </button>
         </div>
       </div>
+
+      {/* Crisp White Bottom Strip with Centered Colgate Red Wordmark */}
+      <div className="border-t-2 border-white bg-white py-4 text-center">
+        <span className="text-xl font-black italic tracking-tight text-[#d9141b]">
+          Colgate
+        </span>
+        <span className="ml-2 text-xs font-extrabold uppercase tracking-[0.22em] text-[#d9141b]/80">
+          Dant Rakshak
+        </span>
+      </div>
     </footer>
   );
 }

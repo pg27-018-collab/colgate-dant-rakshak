@@ -10,7 +10,7 @@ export function ProductInfoSection() {
   return (
     <section
       id="product-info"
-      className="relative z-10 bg-gradient-to-b from-white via-slate-50 to-white px-6 pt-32 pb-20 md:px-16"
+      className="relative z-10 bg-gradient-to-b from-[#f5f1ea] via-[#faf8f4] to-[#faf8f4] px-6 pt-32 pb-20 md:px-16"
     >
       <div className="mx-auto max-w-5xl">
         {/* Clean Minimal Header */}

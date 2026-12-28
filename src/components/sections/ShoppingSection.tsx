@@ -95,39 +95,39 @@ export function ShoppingSection() {
   return (
     <section
       id="shop-section"
-      className="relative z-10 border-t border-amber-200/15 bg-gradient-to-b from-white via-slate-50 to-white px-6 py-24 md:px-16"
+      className="relative z-10 border-t border-[#e5ddd0] bg-[#faf8f4] px-6 py-24 md:px-16"
     >
       <div className="mx-auto grid max-w-6xl items-center gap-12 lg:grid-cols-2">
-        {/* Live 3D Interactive Bottle Size Showcase (No zoom hack — real 3D model proportions!) */}
+        {/* Live 3D Interactive Bottle Size Showcase on Professional Studio Pearl Stage */}
         <div>
-          <div className="relative aspect-square overflow-hidden rounded-3xl border border-amber-200/40 bg-gradient-to-b from-[#3b0307] via-[#4a0409] to-[#240104] shadow-2xl">
+          <div className="relative aspect-square overflow-hidden rounded-3xl border border-[#e2d9cb] bg-gradient-to-b from-[#f7f5f0] via-[#ede8df] to-[#e0d8ca] shadow-xl">
             <Canvas shadows camera={{ position: [0, 0.45, 2.8], fov: 38 }}>
-              <ambientLight intensity={0.65} />
-              <spotLight position={[0, 4, 2]} intensity={3.5} angle={0.45} penumbra={0.6} castShadow />
+              <ambientLight intensity={0.75} />
+              <spotLight position={[1.5, 4.5, 2.5]} intensity={3.2} angle={0.42} penumbra={0.6} castShadow />
               <Environment resolution={128}>
-                <Lightformer form="rect" intensity={2} position={[0, 3, 2]} scale={[5, 2, 1]} color="#ffffff" />
+                <Lightformer form="rect" intensity={2.2} position={[0, 3, 2]} scale={[5, 2, 1]} color="#ffffff" />
               </Environment>
               <Suspense fallback={null}>
                 <InteractiveBottleModel weightGrams={selectedVariant.weightGrams} />
-                <ContactShadows position={[0, -0.7, 0]} opacity={0.45} scale={4} blur={2} />
+                <ContactShadows position={[0, -0.7, 0]} opacity={0.35} scale={4.2} blur={2.2} color="#3b0307" />
               </Suspense>
               <OrbitControls enableZoom={false} enablePan={false} minPolarAngle={Math.PI / 3} maxPolarAngle={Math.PI / 1.85} />
             </Canvas>
 
             {/* Top-left Pack Label */}
-            <span className="pointer-events-none absolute top-5 left-5 rounded-full border border-amber-200/30 bg-black/40 px-3.5 py-1 text-xs font-bold text-amber-100 backdrop-blur-md">
+            <span className="pointer-events-none absolute top-5 left-5 rounded-full border border-slate-200/80 bg-white/90 px-3.5 py-1 text-xs font-bold text-slate-900 shadow-sm backdrop-blur-md">
               3D Canister • {selectedVariant.size}
             </span>
 
             {/* Bottom-left Live Dimensions Readout */}
-            <div className="pointer-events-none absolute bottom-5 left-5 flex items-center gap-2 rounded-full border border-white/15 bg-black/45 px-3.5 py-1.5 text-xs font-semibold text-white backdrop-blur-md">
-              <Ruler className="h-3.5 w-3.5 text-amber-300" />
+            <div className="pointer-events-none absolute bottom-5 left-5 flex items-center gap-2 rounded-full border border-slate-200/80 bg-white/90 px-3.5 py-1.5 text-xs font-semibold text-slate-800 shadow-sm backdrop-blur-md">
+              <Ruler className="h-3.5 w-3.5 text-[#d9141b]" />
               <span>
-                <strong className="text-amber-300">{selectedVariant.size}</strong> ({selectedVariant.dimensions})
+                <strong className="text-[#d9141b]">{selectedVariant.size}</strong> ({selectedVariant.dimensions})
               </span>
             </div>
 
-            <span className="pointer-events-none absolute right-5 bottom-5 rounded-full bg-emerald-500/20 px-3 py-1 text-[11px] font-bold text-emerald-200 ring-1 ring-emerald-400/30 backdrop-blur-md">
+            <span className="pointer-events-none absolute right-5 bottom-5 rounded-full bg-white/90 px-3 py-1 text-[11px] font-bold text-slate-700 shadow-sm backdrop-blur-md">
               Drag to rotate
             </span>
           </div>
