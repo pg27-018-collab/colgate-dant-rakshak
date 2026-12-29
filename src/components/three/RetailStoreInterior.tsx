@@ -10,11 +10,13 @@ import { useStore } from "@/context/StoreContext";
 function ShelfCanister({
   position,
   scale = 0.38,
+  rotationY = 0,
   label,
   canisterScene,
 }: {
   position: [number, number, number];
   scale?: number;
+  rotationY?: number;
   label: string;
   canisterScene: THREE.Group;
 }) {
@@ -42,6 +44,7 @@ function ShelfCanister({
       ref={ref}
       position={position}
       scale={scale}
+      rotation={[0, rotationY, 0]}
       onPointerOver={(e) => {
         e.stopPropagation();
         setHovered(true);
@@ -260,6 +263,7 @@ export function RetailStoreInterior() {
                 key={colIdx}
                 position={[0.05, sy + 0.04, sz]}
                 scale={rowIdx === 0 ? 0.44 : rowIdx === 1 ? 0.36 : 0.3}
+                rotationY={Math.PI / 2}
                 label={
                   rowIdx === 0
                     ? "Super Rakshak 200g • ₹140"
@@ -299,6 +303,7 @@ export function RetailStoreInterior() {
                 key={colIdx}
                 position={[-0.05, sy + 0.04, sz]}
                 scale={rowIdx === 0 ? 0.44 : rowIdx === 1 ? 0.36 : 0.3}
+                rotationY={-Math.PI / 2}
                 label={
                   rowIdx === 0
                     ? "Super Rakshak 200g • ₹140"
