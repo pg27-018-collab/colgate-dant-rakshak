@@ -4,7 +4,7 @@ import * as THREE from "three";
 
 /**
  * Generates a high-resolution cylindrical wrap texture for the Colgate Super Rakshak / Dant Rakshak canister.
- * Composites the authentic product front artwork when available and renders crisp vector branding around the cylinder.
+ * Composites both the authentic front product artwork and the authentic back-label information (with dynamic NET WT.).
  */
 export function createCanisterLabelTexture(weightLabel = "100g"): THREE.CanvasTexture {
   const width = 2048;
@@ -14,18 +14,21 @@ export function createCanisterLabelTexture(weightLabel = "100g"): THREE.CanvasTe
   canvas.height = height;
   const ctx = canvas.getContext("2d")!;
 
-  const drawBaseLabel = (productImg?: HTMLImageElement) => {
+  let frontImgCache: HTMLImageElement | undefined;
+  let backImgCache: HTMLImageElement | undefined;
+
+  const drawLabel = () => {
     // 1. Clean pearl-white background
     ctx.fillStyle = "#f9fafb";
     ctx.fillRect(0, 0, width, height);
 
-    // Subtle metallic sheen gradient
+    // Subtle cylindrical sheen gradient
     const bgGrad = ctx.createLinearGradient(0, 0, width, 0);
-    bgGrad.addColorStop(0, "rgba(0,0,0,0.06)");
+    bgGrad.addColorStop(0, "rgba(0,0,0,0.04)");
     bgGrad.addColorStop(0.25, "rgba(255,255,255,0.0)");
-    bgGrad.addColorStop(0.5, "rgba(255,255,255,0.2)");
+    bgGrad.addColorStop(0.5, "rgba(255,255,255,0.18)");
     bgGrad.addColorStop(0.75, "rgba(255,255,255,0.0)");
-    bgGrad.addColorStop(1, "rgba(0,0,0,0.06)");
+    bgGrad.addColorStop(1, "rgba(0,0,0,0.04)");
     ctx.fillStyle = bgGrad;
     ctx.fillRect(0, 0, width, height);
 
@@ -52,17 +55,14 @@ export function createCanisterLabelTexture(weightLabel = "100g"): THREE.CanvasTe
     // 4. Front Panel (centered at x = width * 0.5)
     const cx = width * 0.5;
 
-    // Colgate wordmark
     ctx.fillStyle = "#ffffff";
     ctx.font = "italic 900 135px Georgia, serif";
     ctx.textAlign = "center";
     ctx.fillText("Colgate", cx, 210);
 
-    // TOOTHPOWDER sub-label
     ctx.font = "700 28px Arial, sans-serif";
     ctx.fillText("TOOTHPOWDER", cx + 150, 260);
 
-    // SUPER RAKSHAK on yellow wave
     ctx.fillStyle = "#d9141b";
     ctx.font = "900 54px Arial, sans-serif";
     ctx.fillText("SUPER RAKSHAK", cx - 40, 378);
@@ -94,17 +94,15 @@ export function createCanisterLabelTexture(weightLabel = "100g"): THREE.CanvasTe
     ctx.fillText("+", badgeX, badgeY + 12);
     ctx.fillText("Minerals", badgeX, badgeY + 38);
 
-    // Composite authentic product illustration/photo if loaded
-    if (productImg) {
-      // Draw cropped center hero tooth emblem from the authentic product image
+    if (frontImgCache) {
       ctx.save();
       ctx.globalCompositeOperation = "multiply";
       ctx.drawImage(
-        productImg,
-        productImg.width * 0.28,
-        productImg.height * 0.50,
-        productImg.width * 0.44,
-        productImg.height * 0.34,
+        frontImgCache,
+        frontImgCache.width * 0.28,
+        frontImgCache.height * 0.5,
+        frontImgCache.width * 0.44,
+        frontImgCache.height * 0.34,
         cx - 210,
         475,
         420,
@@ -112,7 +110,6 @@ export function createCanisterLabelTexture(weightLabel = "100g"): THREE.CanvasTe
       );
       ctx.restore();
     } else {
-      // Clean blue protective swoosh fallback
       ctx.strokeStyle = "#0077c8";
       ctx.lineWidth = 18;
       ctx.beginPath();
@@ -120,7 +117,7 @@ export function createCanisterLabelTexture(weightLabel = "100g"): THREE.CanvasTe
       ctx.stroke();
     }
 
-    // Green 100% Vegetarian mark
+    // Green 100% Vegetarian mark (Front)
     const vegX = cx + 275;
     const vegY = 635;
     ctx.strokeStyle = "#15803d";
@@ -133,7 +130,6 @@ export function createCanisterLabelTexture(weightLabel = "100g"): THREE.CanvasTe
     ctx.font = "700 20px Arial, sans-serif";
     ctx.fillText("100% Vegetarian", vegX, vegY + 56);
 
-    // Bottom tagline & weight
     ctx.fillStyle = "#0369a1";
     ctx.font = "800 40px Arial, sans-serif";
     ctx.fillText("Stronger Healthier Teeth", cx, 880);
@@ -142,56 +138,83 @@ export function createCanisterLabelTexture(weightLabel = "100g"): THREE.CanvasTe
     ctx.font = "800 36px Arial, sans-serif";
     ctx.fillText(weightLabel, cx, 935);
 
-    // 5. Back Panel (Nutrition / Directions / Barcode at x = width * 0.08 & 0.92)
-    ctx.fillStyle = "#1f2937";
-    ctx.textAlign = "left";
-    ctx.font = "800 26px Arial, sans-serif";
-    ctx.fillText("COLGATE SUPER RAKSHAK", 110, 500);
-    ctx.font = "500 20px Arial, sans-serif";
-    ctx.fillStyle = "#4b5563";
-    const lines = [
-      "• Calcium + Minerals for stronger teeth",
-      "• Helps remove plaque & surface stains",
-      "• Supports healthy gums & fresh breath",
-      "• Brush twice daily for optimal care",
-    ];
-    lines.forEach((line, idx) => {
-      ctx.fillText(line, 110, 545 + idx * 36);
-    });
+    // 5. Authentic Back Panel (centered at seam x = 0 / width, wrapped cleanly across both edges)
+    if (backImgCache) {
+      const sx = backImgCache.width * 0.15;
+      const sy = backImgCache.height * 0.402;
+      const sw = backImgCache.width * 0.7;
+      const sh = backImgCache.height * 0.408;
 
-    // Barcode block on right back
-    ctx.fillStyle = "#ffffff";
-    ctx.fillRect(width - 340, 680, 220, 120);
-    ctx.fillStyle = "#111827";
-    for (let i = 0; i < 32; i++) {
-      const barW = i % 3 === 0 ? 5 : 2;
-      ctx.fillRect(width - 325 + i * 6, 695, barW, 80);
+      const backWidth = 920;
+      const backHeight = 960;
+      const destY = 42;
+
+      // Draw left half of back label on right edge of canvas, right half on left edge (wraps seamlessly at x=0/width)
+      ctx.drawImage(
+        backImgCache,
+        sx,
+        sy,
+        sw * 0.5,
+        sh,
+        width - backWidth * 0.5,
+        destY,
+        backWidth * 0.5,
+        backHeight
+      );
+      ctx.drawImage(
+        backImgCache,
+        sx + sw * 0.5,
+        sy,
+        sw * 0.5,
+        sh,
+        0,
+        destY,
+        backWidth * 0.5,
+        backHeight
+      );
+
+      // Dynamically update NET WT. value (50g / 100g / 200g) on the back label
+      // In the cropped back image, NET WT. "50g" sits just left of center (~48% across, ~72% down)
+      const wtX = width - 48;
+      const wtY = destY + backHeight * 0.73;
+      ctx.fillStyle = "#f4f4f5";
+      ctx.fillRect(wtX - 58, wtY - 24, 58, 30);
+      ctx.fillStyle = "#d9141b";
+      ctx.font = "800 22px Arial, sans-serif";
+      ctx.textAlign = "right";
+      ctx.fillText(weightLabel, wtX - 4, wtY - 2);
     }
-    ctx.font = "600 18px monospace";
-    ctx.textAlign = "center";
-    ctx.fillText("8 901314 010500", width - 230, 795);
   };
 
-  drawBaseLabel();
+  drawLabel();
 
   const texture = new THREE.CanvasTexture(canvas);
   texture.colorSpace = THREE.SRGBColorSpace;
   texture.anisotropy = 8;
   texture.wrapS = THREE.RepeatWrapping;
   texture.wrapT = THREE.ClampToEdgeWrapping;
-  // Align front of cylinder (+Z) with center of canvas
+  // Align front of cylinder (+Z) with center of canvas (x = width * 0.5)
   texture.offset.x = 0.25;
   texture.needsUpdate = true;
 
-  // Load authentic uploaded product photo to composite the real tooth emblem
   if (typeof window !== "undefined") {
-    const img = new Image();
-    img.crossOrigin = "anonymous";
-    img.onload = () => {
-      drawBaseLabel(img);
+    const frontImg = new Image();
+    frontImg.crossOrigin = "anonymous";
+    frontImg.onload = () => {
+      frontImgCache = frontImg;
+      drawLabel();
       texture.needsUpdate = true;
     };
-    img.src = "/images/colgate-super-rakshak.png";
+    frontImg.src = "/images/colgate-super-rakshak.png";
+
+    const backImg = new Image();
+    backImg.crossOrigin = "anonymous";
+    backImg.onload = () => {
+      backImgCache = backImg;
+      drawLabel();
+      texture.needsUpdate = true;
+    };
+    backImg.src = "/images/colgate-super-rakshak-back.png";
   }
 
   return texture;

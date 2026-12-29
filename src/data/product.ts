@@ -118,6 +118,14 @@ export const PRODUCT_FAQS = [
   },
 ];
 
+export const BACK_LABEL_SPECS = [
+  "Calcium Carbonate",
+  "Sodium Monofluorophosphate (1000 ppm max. fluoride)",
+  "24 Months Shelf Life",
+  "Made in India • Colgate-Palmolive (India) Ltd.",
+  "Consumer Care: 1800-225599",
+];
+
 export const AUTHORIZED_RETAILERS = [
   {
     name: "Colgate India Official",

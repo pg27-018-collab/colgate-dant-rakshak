@@ -2,7 +2,7 @@
 
 import React, { useState } from "react";
 import { ChevronDown, ShieldCheck, Sparkles, Leaf } from "lucide-react";
-import { PRODUCT_FAQS, VERIFIED_FEATURES } from "@/data/product";
+import { BACK_LABEL_SPECS, PRODUCT_FAQS, VERIFIED_FEATURES } from "@/data/product";
 
 export function ProductInfoSection() {
   const [openFaq, setOpenFaq] = useState<number | null>(null);
@@ -56,6 +56,18 @@ export function ProductInfoSection() {
             <Sparkles className="h-4 w-4 text-amber-600" />
             <span>Brush Twice Daily</span>
           </div>
+        </div>
+
+        {/* Verified Back-Label Ingredients & Origin Pills */}
+        <div className="mt-6 flex flex-wrap items-center justify-center gap-2.5">
+          {BACK_LABEL_SPECS.map((spec) => (
+            <span
+              key={spec}
+              className="rounded-full border border-[#e2d9cb] bg-white/80 px-4 py-1.5 text-xs font-semibold text-slate-700"
+            >
+              {spec}
+            </span>
+          ))}
         </div>
 
         {/* Compact FAQ Accordion */}
