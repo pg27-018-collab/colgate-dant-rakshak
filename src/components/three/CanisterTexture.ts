@@ -3,8 +3,8 @@
 import * as THREE from "three";
 
 /**
- * Generates a high-resolution cylindrical wrap texture for the Colgate Super Rakshak / Dant Rakshak canister.
- * Composites both the authentic front product artwork and the authentic back-label information (with dynamic NET WT.).
+ * Generates a seamless 360° cylindrical wrap texture for the Colgate Super Rakshak / Dant Rakshak canister.
+ * Aligns the Colgate Red top, Yellow band, and Pearl White body seamlessly across both front and back artwork.
  */
 export function createCanisterLabelTexture(weightLabel = "100g"): THREE.CanvasTexture {
   const width = 2048;
@@ -18,37 +18,33 @@ export function createCanisterLabelTexture(weightLabel = "100g"): THREE.CanvasTe
   let backImgCache: HTMLImageElement | undefined;
 
   const drawLabel = () => {
-    // 1. Clean pearl-white background
-    ctx.fillStyle = "#f9fafb";
+    // 1. Seamless Pearl-White Base
+    ctx.fillStyle = "#f4f4f5";
     ctx.fillRect(0, 0, width, height);
 
-    // Subtle cylindrical sheen gradient
-    const bgGrad = ctx.createLinearGradient(0, 0, width, 0);
-    bgGrad.addColorStop(0, "rgba(0,0,0,0.04)");
-    bgGrad.addColorStop(0.25, "rgba(255,255,255,0.0)");
-    bgGrad.addColorStop(0.5, "rgba(255,255,255,0.18)");
-    bgGrad.addColorStop(0.75, "rgba(255,255,255,0.0)");
-    bgGrad.addColorStop(1, "rgba(0,0,0,0.04)");
-    ctx.fillStyle = bgGrad;
-    ctx.fillRect(0, 0, width, height);
-
-    // 2. Colgate Red top band with curved wave
+    // 2. Colgate Red Top Band (flat at y=330 on the back halves, graceful wave on the front center)
     ctx.fillStyle = "#d9141b";
     ctx.beginPath();
     ctx.moveTo(0, 0);
     ctx.lineTo(width, 0);
     ctx.lineTo(width, 330);
-    ctx.bezierCurveTo(width * 0.75, 400, width * 0.25, 240, 0, 330);
+    ctx.lineTo(width * 0.76, 330);
+    ctx.bezierCurveTo(width * 0.63, 375, width * 0.37, 260, width * 0.24, 330);
+    ctx.lineTo(0, 330);
     ctx.closePath();
     ctx.fill();
 
-    // 3. Yellow "SUPER RAKSHAK" ribbon wave
+    // 3. Yellow Band (y=330..425 flat on back halves so it aligns 100% flush with back label's yellow band)
     ctx.fillStyle = "#facc15";
     ctx.beginPath();
     ctx.moveTo(0, 330);
-    ctx.bezierCurveTo(width * 0.25, 240, width * 0.75, 400, width, 330);
-    ctx.lineTo(width, 430);
-    ctx.bezierCurveTo(width * 0.75, 500, width * 0.25, 340, 0, 430);
+    ctx.lineTo(width * 0.24, 330);
+    ctx.bezierCurveTo(width * 0.37, 260, width * 0.63, 375, width * 0.76, 330);
+    ctx.lineTo(width, 330);
+    ctx.lineTo(width, 425);
+    ctx.lineTo(width * 0.76, 425);
+    ctx.bezierCurveTo(width * 0.63, 470, width * 0.37, 355, width * 0.24, 425);
+    ctx.lineTo(0, 425);
     ctx.closePath();
     ctx.fill();
 
@@ -56,40 +52,40 @@ export function createCanisterLabelTexture(weightLabel = "100g"): THREE.CanvasTe
     const cx = width * 0.5;
 
     ctx.fillStyle = "#ffffff";
-    ctx.font = "italic 900 135px Georgia, serif";
+    ctx.font = "italic 900 132px Georgia, serif";
     ctx.textAlign = "center";
-    ctx.fillText("Colgate", cx, 210);
+    ctx.fillText("Colgate", cx, 205);
 
-    ctx.font = "700 28px Arial, sans-serif";
-    ctx.fillText("TOOTHPOWDER", cx + 150, 260);
+    ctx.font = "700 26px Arial, sans-serif";
+    ctx.fillText("TOOTHPOWDER", cx + 150, 255);
 
     ctx.fillStyle = "#d9141b";
-    ctx.font = "900 54px Arial, sans-serif";
-    ctx.fillText("SUPER RAKSHAK", cx - 40, 378);
+    ctx.font = "900 52px Arial, sans-serif";
+    ctx.fillText("SUPER RAKSHAK", cx - 40, 374);
 
     // Calcium + Minerals blue badge
     const badgeX = cx + 245;
-    const badgeY = 405;
+    const badgeY = 402;
     const badgeGrad = ctx.createRadialGradient(
       badgeX - 18,
       badgeY - 18,
       10,
       badgeX,
       badgeY,
-      78
+      76
     );
     badgeGrad.addColorStop(0, "#7dd3fc");
     badgeGrad.addColorStop(1, "#0284c7");
     ctx.fillStyle = badgeGrad;
     ctx.beginPath();
-    ctx.arc(badgeX, badgeY, 76, 0, Math.PI * 2);
+    ctx.arc(badgeX, badgeY, 74, 0, Math.PI * 2);
     ctx.fill();
     ctx.strokeStyle = "#ffffff";
     ctx.lineWidth = 4;
     ctx.stroke();
 
     ctx.fillStyle = "#ffffff";
-    ctx.font = "700 26px Arial, sans-serif";
+    ctx.font = "700 25px Arial, sans-serif";
     ctx.fillText("Calcium", badgeX, badgeY - 14);
     ctx.fillText("+", badgeX, badgeY + 12);
     ctx.fillText("Minerals", badgeX, badgeY + 38);
@@ -132,24 +128,26 @@ export function createCanisterLabelTexture(weightLabel = "100g"): THREE.CanvasTe
 
     ctx.fillStyle = "#0369a1";
     ctx.font = "800 40px Arial, sans-serif";
-    ctx.fillText("Stronger Healthier Teeth", cx, 880);
+    ctx.fillText("Stronger Healthier Teeth", cx, 885);
 
     ctx.fillStyle = "#d9141b";
     ctx.font = "800 36px Arial, sans-serif";
-    ctx.fillText(weightLabel, cx, 935);
+    ctx.fillText(weightLabel, cx, 940);
 
-    // 5. Authentic Back Panel (centered at seam x = 0 / width, wrapped cleanly across both edges)
+    // 5. Seamless Authentic Back Panel (aligned flush at y=330 so yellow band & white body match 100%)
     if (backImgCache) {
-      const sx = backImgCache.width * 0.15;
+      const sx = backImgCache.width * 0.155;
       const sy = backImgCache.height * 0.402;
-      const sw = backImgCache.width * 0.7;
+      const sw = backImgCache.width * 0.69;
       const sh = backImgCache.height * 0.408;
 
-      const backWidth = 920;
-      const backHeight = 960;
-      const destY = 42;
+      const backWidth = 980;
+      const backHeight = 684; // 330 + 684 = 1014, leaving clean bottom edge
+      const destY = 330;
 
-      // Draw left half of back label on right edge of canvas, right half on left edge (wraps seamlessly at x=0/width)
+      ctx.save();
+      ctx.globalCompositeOperation = "multiply";
+      // Left half of back label -> right edge of canvas
       ctx.drawImage(
         backImgCache,
         sx,
@@ -161,6 +159,7 @@ export function createCanisterLabelTexture(weightLabel = "100g"): THREE.CanvasTe
         backWidth * 0.5,
         backHeight
       );
+      // Right half of back label -> left edge of canvas
       ctx.drawImage(
         backImgCache,
         sx + sw * 0.5,
@@ -172,18 +171,26 @@ export function createCanisterLabelTexture(weightLabel = "100g"): THREE.CanvasTe
         backWidth * 0.5,
         backHeight
       );
+      ctx.restore();
 
-      // Dynamically update NET WT. value (50g / 100g / 200g) on the back label
-      // In the cropped back image, NET WT. "50g" sits just left of center (~48% across, ~72% down)
-      const wtX = width - 48;
-      const wtY = destY + backHeight * 0.73;
-      ctx.fillStyle = "#f4f4f5";
-      ctx.fillRect(wtX - 58, wtY - 24, 58, 30);
+      // Dynamically replace "50g" after "NET WT." without overlapping "NET WT."
+      const wtPatchY = destY + backHeight * 0.715;
+      ctx.fillStyle = "#f2f2f3";
+      ctx.fillRect(6, wtPatchY, 56, 26);
+
       ctx.fillStyle = "#d9141b";
-      ctx.font = "800 22px Arial, sans-serif";
-      ctx.textAlign = "right";
-      ctx.fillText(weightLabel, wtX - 4, wtY - 2);
+      ctx.font = "800 19px Arial, sans-serif";
+      ctx.textAlign = "left";
+      ctx.fillText(weightLabel, 10, wtPatchY + 19);
     }
+
+    // Subtle cylindrical shading overlay
+    const shadeGrad = ctx.createLinearGradient(0, 0, width, 0);
+    shadeGrad.addColorStop(0, "rgba(0,0,0,0.03)");
+    shadeGrad.addColorStop(0.5, "rgba(255,255,255,0.06)");
+    shadeGrad.addColorStop(1, "rgba(0,0,0,0.03)");
+    ctx.fillStyle = shadeGrad;
+    ctx.fillRect(0, 0, width, height);
   };
 
   drawLabel();
@@ -193,7 +200,6 @@ export function createCanisterLabelTexture(weightLabel = "100g"): THREE.CanvasTe
   texture.anisotropy = 8;
   texture.wrapS = THREE.RepeatWrapping;
   texture.wrapT = THREE.ClampToEdgeWrapping;
-  // Align front of cylinder (+Z) with center of canvas (x = width * 0.5)
   texture.offset.x = 0.25;
   texture.needsUpdate = true;
 
